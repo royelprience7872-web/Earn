@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Earn Pro</title>
+
+<script src='//libtl.com/sdk.js' data-zone='10908063' data-sdk='show_10908063'></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+body { background:#050810; color:white; font-family:sans-serif; }
+.glass { background:rgba(15,23,42,0.9); border:1px solid #1e293b; padding:15px; border-radius:12px; }
+button { cursor:pointer; }
+#ad { display:none; position:fixed; inset:0; background:#000; z-index:9999; align-items:center; justify-content:center; flex-direction:column; }
+</style>
+</head>
+
+<body>
+
+<div id="ad">
+<h1 id="time">17</h1>
+<p>Loading...</p>
+</div>
+
+<div class="glass">
+<h2 id="name">User</h2>
+<p id="bal">0 Coins</p>
+</div>
+
+<div id="tasks"></div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.expand();
+
+const user = tg.initDataUnsafe?.user || {id:1, first_name:"User"};
+
+let balance = localStorage.getItem("bal") || 0;
+
+document.getElementById("name").innerText = user.first_name;
+document.getElementById("bal").innerText = balance + " Coins";
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [
+{name:"Task 1", url:"https://youtube.com"},
+{name:"Task 2", url:"https://google.com"}
+];
+
+function render(){
+let html="";
+tasks.forEach(t=>{
+html+=`
+<div class="glass">
+<span>${t.name}</span>
+<button onclick="openLink('${t.url}')">Open</button>
+</div>`;
+});
+document.getElementById("tasks").innerHTML=html;
+}
+
+function openLink(url){
+let time=17;
+document.getElementById("ad").style.display="flex";
+
+if(typeof show_10908063==="function") show_10908063();
+
+let i=setInterval(()=>{
+time--;
+document.getElementById("time").innerText=time;
+
+if(time<=0){
+clearInterval(i);
+window.location.href=url;
+}
+},1000);
+}
+
+render();
+</script>
+
+</body>
+</html>
